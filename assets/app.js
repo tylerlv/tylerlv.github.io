@@ -51,8 +51,11 @@
         firstAuthorBtn: "First / Co-First Author",
         roleFirst: "First Author",
         roleCoFirst: "Co-First Author",
+        roleFirstCorr: "First & Co-Corresponding",
+        roleCoFirstCorr: "Co-First & Co-Corresponding",
+        roleCorr: "Corresponding Author",
         searchPlaceholder: "Search title, venue, author...",
-        equalNote: "* Equal contribution",
+        equalNote: "* Equal contribution · † Corresponding author",
         railCount: (shown, total) => `Showing ${shown} of ${total} works`,
         paper: "Paper",
         code: "Code",
@@ -112,8 +115,11 @@
         firstAuthorBtn: "仅看一作 / 共一",
         roleFirst: "第一作者",
         roleCoFirst: "共同第一作者",
+        roleFirstCorr: "第一作者 · 共同通讯",
+        roleCoFirstCorr: "共同第一 · 共同通讯",
+        roleCorr: "通讯作者",
         searchPlaceholder: "搜索标题、期刊会议、合作者...",
-        equalNote: "* 同等贡献",
+        equalNote: "* 同等贡献 · † 通讯作者",
         railCount: (shown, total) => `当前展示 ${shown} / 共 ${total} 篇`,
         paper: "论文链接",
         code: "开源代码",
@@ -244,24 +250,29 @@
   }
 
   // Determine authorship role:
-  // - Ranked #1 ("Tianxu Lv..." at index 0) -> "first" ("第一作者" / "First Author")
-  // - Non-#1 equal contributor ("Tianxu Lv*" at index >= 1 or pub.coFirst) -> "cofirst" ("共同第一作者" / "Co-First Author")
+  // - Ranked #1 ("Tianxu Lv..." at index 0) -> "first" (or "first-corr" if also corresponding)
+  // - Non-#1 equal contributor ("Tianxu Lv*" / "Tianxu Lv*†" at index >= 1 or pub.coFirst) -> "cofirst" (or "cofirst-corr")
+  // - Corresponding author ("†" on Tianxu Lv or pub.coCorresponding / pub.corresponding) -> adds corresponding role
   function getAuthorshipRole(pub) {
-    if (pub.authorship === "first") return "first";
-    if (pub.authorship === "cofirst") return "cofirst";
+    if (pub.authorship) return pub.authorship;
     const parts = String(pub.authors || "")
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean);
-    if (parts.length > 0 && /^(Tianxu Lv|T\.?\s*Lv)\b/i.test(parts[0])) {
-      return "first";
-    }
-    if (
-      pub.coFirst === true ||
-      parts.slice(1).some((p) => /^(Tianxu Lv|T\.?\s*Lv)\*$/i.test(p))
-    ) {
-      return "cofirst";
-    }
+    const meIndex = parts.findIndex((p) => /^(Tianxu Lv|T\.?\s*Lv)\b/i.test(p));
+    const meToken = meIndex >= 0 ? parts[meIndex] : "";
+    const isFirst = meIndex === 0;
+    const isCoFirst = !isFirst && (pub.coFirst === true || /\*/.test(meToken));
+    const isCorr =
+      pub.coCorresponding === true ||
+      pub.corresponding === true ||
+      /†/.test(meToken);
+
+    if (isFirst && isCorr) return "first-corr";
+    if (isCoFirst && isCorr) return "cofirst-corr";
+    if (isFirst) return "first";
+    if (isCoFirst) return "cofirst";
+    if (isCorr) return "corr";
     return null;
   }
 
@@ -271,7 +282,7 @@
     const isConf = /Proceedings|Conference|MICCAI|BMVC|IJCAI|AAAI|KDD|ICLR|BIBM/i.test(pub.venue);
     const entryType = isConf ? "inproceedings" : "article";
     const cleanAuthors = pub.authors
-      .replace(/\*/g, "")
+      .replace(/[*†]/g, "")
       .replace(/,\s*et al\./i, " and others")
       .split(",")
       .map((s) => s.trim())
@@ -487,6 +498,7 @@
           <span class="venue-mini-tag">Nat. Commun.</span>
           <span class="venue-mini-tag">Sci. Adv.</span>
           <span class="venue-mini-tag conf">HyBioBench</span>
+          <span class="venue-mini-tag conf">ICLR</span>
           <span class="venue-mini-tag conf">MedIA</span>
           <span class="venue-mini-tag conf">IEEE TMI</span>
           <span class="venue-mini-tag conf">AAAI</span>
@@ -700,8 +712,14 @@
       : titleInner;
 
     const role = getAuthorshipRole(pub);
-    const roleLabel =
-      role === "first" ? uiPub.roleFirst : role === "cofirst" ? uiPub.roleCoFirst : "";
+    const roleLabelMap = {
+      first: uiPub.roleFirst,
+      cofirst: uiPub.roleCoFirst,
+      "first-corr": uiPub.roleFirstCorr,
+      "cofirst-corr": uiPub.roleCoFirstCorr,
+      corr: uiPub.roleCorr
+    };
+    const roleLabel = role ? (roleLabelMap[role] || "") : "";
     const noteText = pub.note ? t(pub.note) : "";
 
     const absKey = `${pub.id}:abs`;

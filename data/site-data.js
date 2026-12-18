@@ -9,7 +9,8 @@
  * 3. 简历 PDF：将简历放入 assets/cv.pdf，修改 profile.cvUrl = "assets/cv.pdf" 即可显示 CV 按钮
  * 4. 新增论文：在 publications 数组最上方按格式复制一条记录即可，selected: true 表示放入「代表作」
  * 5. 作者顺位展示规则：排第一（如 "Tianxu Lv, ..." 或 "Tianxu Lv*, ..."）自动显示「第一作者 / First Author」；
- *    非排一的共同一作只需在名字后加 *（如 "Author A*, Tianxu Lv*, ..."）即自动显示「共同第一作者 / Co-First Author」
+ *    非排一的共同一作只需在名字后加 *（如 "Author A*, Tianxu Lv*, ..."）即自动显示「共同第一作者 / Co-First Author」；
+ *    通讯作者在名字后加 †（或设置 coCorresponding: true）即自动展示共同通讯标注
  * ============================================================================
  */
 
@@ -224,8 +225,8 @@ window.SITE_DATA = {
         zh: "构建融合三维结构先验的条件生成扩散模型、生物活性与成药性协同导航平台及“干湿闭环”强化学习算法，面向代谢疾病与肿瘤免疫治疗设计高活性单靶点/双靶点多肽、抗体与抗原特异性 TCR。"
       },
       keywords: {
-        en: ["ORIDTP (Nature '26)", "ORI-PepCompass (Nat. Biotechnol. '26)", "PRIME (KDD '26)", "TCRTSdesign (KDD '26)"],
-        zh: ["ORIDTP (Nature '26)", "ORI-PepCompass (Nat. Biotechnol. '26)", "PRIME (KDD '26)", "TCRTSdesign (KDD '26)"]
+        en: ["ORIDTP (Nature '26)", "ORI-PepCompass (Nat. Biotechnol. '26)", "HyBridge (ICLR '27)", "PRIME (KDD '26)", "TCRTSdesign (KDD '26)"],
+        zh: ["ORIDTP (Nature '26)", "ORI-PepCompass (Nat. Biotechnol. '26)", "HyBridge (ICLR '27)", "PRIME (KDD '26)", "TCRTSdesign (KDD '26)"]
       }
     },
     {
@@ -279,6 +280,14 @@ window.SITE_DATA = {
   ],
 
   news: [
+    {
+      date: "2026.12",
+      highlight: true,
+      text: {
+        en: "Our work <a href=\"https://openreview.net/forum?id=vHb6pIycg3\" target=\"_blank\" rel=\"noopener\"><strong>HyBridge</strong></a> on receptor-guided cyclic-peptide generation under compiled covalent constraints (with intern Peilin Xie as first author; co-first &amp; co-corresponding author) was accepted at <strong>ICLR 2027</strong>.",
+        zh: "我们关于编译共价约束下受体引导环肽生成的工作 <a href=\"https://openreview.net/forum?id=vHb6pIycg3\" target=\"_blank\" rel=\"noopener\"><strong>HyBridge</strong></a>（指导实习生 Peilin Xie 为第一作者，本人为共同第一作者及共同通讯作者）被 <strong>ICLR 2027</strong> 录用。"
+      }
+    },
     {
       date: "2026.12",
       highlight: true,
@@ -362,6 +371,28 @@ window.SITE_DATA = {
   ],
 
   publications: [
+    // ======================== 2027 ========================
+    {
+      id: "xie2027hybridge",
+      title: "HyBridge: Receptor-Guided Cyclic-Peptide Generation on Compiled Covalent Support",
+      authors: "Peilin Xie*, Tianxu Lv*†, Jiahui Guan, Zhihao Zhao, Bingyu Cui†, Bing He†, Jianhua Yao†",
+      venue: "International Conference on Learning Representations (ICLR)",
+      venueShort: "ICLR",
+      venueTier: "topconf",
+      year: 2027,
+      topic: "binder",
+      selected: true,
+      isFirstAuthor: true,
+      coFirst: true,
+      coCorresponding: true,
+      url: "https://openreview.net/forum?id=vHb6pIycg3",
+      note: {
+        en: "Accepted · Hybrid sampler preserving compiled covalent constraints across H2T, disulfide, lactam & bicyclic peptides (61.2% delivery)",
+        zh: "已录用 · 编译共价约束下受体引导的环肽序列–结构联合生成框架，支持头尾成环、二硫键、内酰胺与双环拓扑"
+      },
+      abstract: "Cyclic peptides offer attractive scaffolds for protein-targeted therapeutics by coupling rich amino-acid chemistry with a constrained conformational landscape. However, existing generative methods using geometric conditioning or cyclic encodings leave ring constraints unenforced during the sampling process. These geometric inconsistencies can compromise both the physical validity and receptor compatibility of their generated designs. Here, we propose HyBridge, a hybrid sampler that preserves compiled covalent constraints throughout joint sequence–structure generation. HyBridge leverages a receptor-free reference model to capture intrinsic peptide diversity. Following geometric placement, a shared receptor potential guides backbone motion and residue substitutions, with accepted updates preserving the compiled constraints. To learn pairing preferences, we incorporate crossed peptide–receptor panels alongside chemical supervision, canceling additive single-chain scoring offsets. Evaluated on held-out receptor targets under a head-to-tail (H2T) benchmark, HyBridge achieves 61.2% structural delivery under a common closure, contact, and severe-overlap criterion. Specifically, suffix guidance improves delivery by 15.1 percentage points over execution without the learned potential and by 5.6 percentage points over terminal-only use. Experiments demonstrate receptor-responsive cyclic-peptide generation with persistent ring constraints and improved structural delivery, complemented by construction examples spanning disulfide, lactam, and bicyclic topologies."
+    },
+
     // ======================== 2026 ========================
     {
       id: "lv2026oripepcompass",
