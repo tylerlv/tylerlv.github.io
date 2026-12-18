@@ -284,8 +284,8 @@ window.SITE_DATA = {
       date: "2026.12",
       highlight: true,
       text: {
-        en: "Our work <a href=\"https://openreview.net/forum?id=vHb6pIycg3\" target=\"_blank\" rel=\"noopener\"><strong>HyBridge</strong></a> on receptor-guided cyclic-peptide generation under compiled covalent constraints (with intern Peilin Xie as first author; co-first &amp; co-corresponding author) was accepted at <strong>ICLR 2027</strong>.",
-        zh: "我们关于编译共价约束下受体引导环肽生成的工作 <a href=\"https://openreview.net/forum?id=vHb6pIycg3\" target=\"_blank\" rel=\"noopener\"><strong>HyBridge</strong></a>（指导实习生 Peilin Xie 为第一作者，本人为共同第一作者及共同通讯作者）被 <strong>ICLR 2027</strong> 录用。"
+        en: "Our work <a href=\"https://openreview.net/forum?id=vHb6pIycg3\" target=\"_blank\" rel=\"noopener\"><strong>HyBridge</strong></a> on receptor-guided cyclic-peptide generation under compiled covalent constraints was accepted at <strong>ICLR 2027</strong>.",
+        zh: "我们关于编译共价约束下受体引导环肽生成的工作 <a href=\"https://openreview.net/forum?id=vHb6pIycg3\" target=\"_blank\" rel=\"noopener\"><strong>HyBridge</strong></a> 被 <strong>ICLR 2027</strong> 录用。"
       }
     },
     {
